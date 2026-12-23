@@ -23,6 +23,18 @@ The Flutter template signs release builds with the debug keystore for local use.
 
 Repository: https://github.com/CodeWithAN5H/LUNARA
 
+## Published release
+
+| Field | Value |
+|---|---|
+| Tag | `v1.0.0` |
+| Release page | https://github.com/CodeWithAN5H/LUNARA/releases/tag/v1.0.0 |
+| Asset | `lunara-v1.0.0.apk` (71,310,189 bytes) |
+| SHA-256 | `b0fc77f62388e174afb81891b3afed563f43643aefd26ac221af1dcbadbb752c` |
+| Release notes | `docs/release_notes_v1.0.0.md` |
+
+The asset was uploaded through the GitHub Releases API and the downloaded file hash was checked against the local build.
+
 1. Ensure `main` contains the release code.
 2. Tag the release:
    ```bash
