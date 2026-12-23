@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080E1C">
+  <title>LUNARA — Meditation, Visualization &amp; Manifestation</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/lunara-icon.svg">
+
+  <!-- Optional typography with clean local system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-stage">
+    <!-- Mobile-First Android Device Shell -->
+    <main class="device-shell" aria-label="LUNARA Mobile Prototype">
+      <div class="ambient-sky" aria-hidden="true">
+        <div class="ambient-stars"></div>
+      </div>
+
+      <!-- ================================================================
+           A. Live Intro Experience
+           ================================================================ -->
+      <section id="intro-overlay" class="intro-overlay" aria-label="LUNARA Opening Sequence">
+        <div class="intro-aura">
+          <div class="intro-ring"></div>
+          <div class="intro-ring intro-ring-outer"></div>
+          <img src="assets/logo/lunara-icon.svg" alt="LUNARA Crescent Symbol" class="intro-logo-mark">
+        </div>
+        <h1 class="intro-wordmark">LUNARA</h1>
+        <p class="intro-tagline">Slow down. Visualize. Arrive.</p>
+
+        <div class="intro-status" aria-live="polite">
+          <span id="intro-status-text" class="intro-status-text">Preparing your quiet space…</span>
+          <div class="intro-progress-track">
+            <div id="intro-progress-fill" class="intro-progress-fill"></div>
+          </div>
+        </div>
+
+        <button type="button" id="intro-skip-btn" class="intro-skip-btn">Enter now</button>
+      </section>
+
+      <!-- ================================================================
+           B. Short Onboarding Flow
+           ================================================================ -->
+      <section id="onboarding-overlay" class="onboarding-overlay is-hidden" aria-label="Welcome to LUNARA">
+        <div class="onboarding-top">
+          <div class="onboarding-dots" aria-hidden="true">
+            <span class="onboarding-dot is-active"></span>
+            <span class="onboarding-dot"></span>
+            <span class="onboarding-dot"></span>
+            <span class="onboarding-dot"></span>
+          </div>
+          <button type="button" id="onboarding-skip" class="btn btn-ghost btn-sm">Skip</button>
+        </div>
+
+        <div class="onboarding-body">
+          <article class="onboarding-slide is-active">
+            <img src="assets/illustrations/stillness-meditation.svg" alt="Meditation stillness illustration" class="onboarding-illustration">
+            <span class="eyebrow">01 · Meditation</span>
+            <h2 class="onboarding-title">A quiet world without pressure.</h2>
+            <p class="onboarding-desc">No streaks to guilt you, no noisy dashboards. Just gentle space to breathe, unwind, and sleep deeply.</p>
+          </article>
+
+          <article class="onboarding-slide">
+            <img src="assets/illustrations/future-visualization.svg" alt="Future visualization illustration" class="onboarding-illustration">
+            <span class="eyebrow">02 · Visualization</span>
+            <h2 class="onboarding-title">See your future clearly.</h2>
+            <p class="onboarding-desc">Guided future-self, goal, and dream-life imagery designed to feel grounded, calm, and personal.</p>
+          </article>
+
+          <article class="onboarding-slide">
+            <img src="assets/illustrations/manifest-constellation.svg" alt="Manifestation constellation illustration" class="onboarding-illustration">
+            <span class="eyebrow">03 · Manifestation &amp; Script Studio</span>
+            <h2 class="onboarding-title">Write your own inner voice.</h2>
+            <p class="onboarding-desc">Craft custom meditation &amp; affirmation scripts with breathing pauses, ambient cues, and editable timelines.</p>
+          </article>
+
+          <article class="onboarding-slide">
+            <span class="eyebrow">04 · Personalize</span>
+            <h2 class="onboarding-title">Set your gentle preferences.</h2>
+            <p class="onboarding-desc">Optional choices—you can adjust everything later in Profile.</p>
+
+            <div style="margin-top:8px;">
+              <div style="font-size:0.8rem;font-weight:600;margin-bottom:8px;">Preferred Language</div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="chip is-active" data-onboard-lang="en">English</button>
+                <button type="button" class="chip" data-onboard-lang="hi">हिन्दी (Hindi)</button>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;">
+              <div style="font-size:0.8rem;font-weight:600;margin-bottom:8px;">What brings you here? (Optional)</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button type="button" class="chip is-active" data-onboard-goal>Better Sleep</button>
+                <button type="button" class="chip" data-onboard-goal>Stress Relief</button>
+                <button type="button" class="chip" data-onboard-goal>Visualization</button>
+                <button type="button" class="chip" data-onboard-goal>Daily Affirmations</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="onboarding-footer">
+          <button type="button" id="onboarding-back" class="btn btn-secondary" style="flex:1;">Back</button>
+          <button type="button" id="onboarding-next" class="btn btn-primary" style="flex:2;">Continue</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           Main Screens Viewport
+           ================================================================ -->
+      <div class="screens-viewport">
+        <!-- C. HOME SCREEN -->
+        <section id="screen-home" class="screen is-active" aria-label="Home">
+          <header class="screen-header">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                <img src="assets/logo/lunara-icon.svg" alt="" width="24" height="24">
+                <span class="eyebrow">LUNARA</span>
+              </div>
+              <h1 id="home-greeting" class="screen-title">Quiet evening, Ananya</h1>
+              <p id="home-subtitle" class="muted" style="font-size:0.84rem;margin-top:4px;">Take a slow breath. Your space is ready.</p>
+            </div>
+            <button type="button" class="icon-btn" data-go-screen="profile" aria-label="Open Profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M5 20a7 7 0 0 1 14 0"/>
+              </svg>
+            </button>
+          </header>
+
+          <!-- Optional Mood Check-in -->
+          <div style="margin-bottom:20px;">
+            <div id="home-mood-prompt" style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:8px;">How does your mind feel right now?</div>
+            <div id="home-mood-row" class="mood-row"></div>
+          </div>
+
+          <!-- Recommended Meditation Hero -->
+          <article class="hero-card" style="margin-bottom:18px;">
+            <img src="assets/backgrounds/midnight-dreamscape.svg" alt="" class="hero-card-bg">
+            <div class="hero-card-scrim"></div>
+            <div class="hero-card-content">
+              <span id="home-rec-label" class="badge">Recommended for tonight</span>
+              <h2 class="font-display" style="font-size:1.65rem;margin-top:8px;">Midnight Lake Drift</h2>
+              <p style="font-size:0.82rem;color:var(--text-secondary);margin-top:4px;">14 min · Sleep &amp; Quiet Lake Ambience</p>
+              <div style="display:flex;gap:10px;margin-top:14px;">
+                <button type="button" id="home-hero-play" class="btn btn-primary btn-sm">Begin session</button>
+                <button type="button" id="open-quick-breath" class="btn btn-secondary btn-sm">Quick breath</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Continue Listening -->
+          <div class="section-header">
+            <h2 id="home-continue-label" class="section-title">Continue listening</h2>
+          </div>
+          <button type="button" id="home-continue-card" class="session-card" style="width:100%;text-align:left;"></button>
+
+          <!-- Daily Affirmation Card -->
+          <div class="section-header">
+            <h2 id="home-affirmation-label" class="section-title">Daily affirmation</h2>
+            <button type="button" class="section-link" data-go-screen="affirmations" data-parent-tab="home">All affirmations</button>
+          </div>
+          <div class="surface-card" style="border-color:rgba(183,168,216,0.22);background:linear-gradient(135deg, rgba(23,36,58,0.88), rgba(16,26,45,0.95));">
+            <p id="home-daily-affirmation" class="font-display" style="font-size:1.3rem;line-height:1.38;color:var(--text-primary);">
+              I do not need to rush to arrive where I am meant to be.
+            </p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+              <span class="badge badge-lavender">Inner Peace</span>
+              <button type="button" id="home-breathe-label" class="btn btn-ghost btn-sm" data-go-screen="affirmations" data-parent-tab="home">Gratitude &amp; Notes →</button>
+            </div>
+          </div>
+
+          <!-- Visualization Recommendations -->
+          <div class="section-header">
+            <h2 class="section-title">Visualizations</h2>
+            <button type="button" class="section-link" data-go-screen="visualization" data-parent-tab="explore">Open space</button>
+          </div>
+          <div id="home-vis-scroll" class="h-scroll"></div>
+
+          <!-- Recently Played -->
+          <div class="section-header">
+            <h2 class="section-title">Recently played</h2>
+          </div>
+          <div id="home-recent-list" class="session-grid"></div>
+
+          <!-- Subtle Progress Info -->
+          <div class="surface-card" style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="eyebrow" style="font-size:0.65rem;">Your Rhythm</div>
+              <div id="home-progress-summary" style="font-size:0.82rem;color:var(--text-secondary);margin-top:3px;">84 mindful min · 7 sessions · 4 quiet days</div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-go-screen="profile">Details</button>
+          </div>
+        </section>
+
+        <!-- D. EXPLORE SCREEN -->
+        <section id="screen-explore" class="screen" aria-label="Explore">
+          <header class="screen-header">
+            <h1 id="explore-screen-title" class="screen-title">Explore</h1>
+            <button type="button" class="btn btn-secondary btn-sm" data-go-screen="visualization" data-parent-tab="explore">Visualizations</button>
+          </header>
+
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3.5-3.5"/>
+            </svg>
+            <input id="explore-search-input" type="search" class="input-field" placeholder="Search sleep, forest, breathing, gratitude…">
+          </div>
+
+          <!-- Featured Collections -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+            <button type="button" class="surface-card" data-go-screen="visualization" data-parent-tab="explore" style="text-align:left;padding:14px;">
+              <span class="badge badge-lavender">Guided</span>
+              <div style="font-weight:600;font-size:0.9rem;margin-top:8px;">Visualization</div>
+              <div style="font-size:0.74rem;color:var(--text-secondary);margin-top:2px;">Future-self &amp; goals</div>
+            </button>
+            <button type="button" class="surface-card" data-go-screen="affirmations" data-parent-tab="explore" style="text-align:left;padding:14px;">
+              <span class="badge badge-teal">Daily</span>
+              <div style="font-weight:600;font-size:0.9rem;margin-top:8px;">Affirmations</div>
+              <div style="font-size:0.74rem;color:var(--text-secondary);margin-top:2px;">Curated &amp; gratitude</div>
+            </button>
+          </div>
+
+          <div id="explore-categories" class="chip-row" style="margin-bottom:16px;"></div>
+
+          <div id="explore-load-container">
+            <div class="skeleton-wrap" hidden>
+              <div class="skeleton-block" style="margin-bottom:10px;"></div>
+              <div class="skeleton-block" style="margin-bottom:10px;"></div>
+              <div class="skeleton-block"></div>
+            </div>
+            <div class="loaded-wrap">
+              <div id="explore-session-list" class="session-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- F. VISUALIZATION SCREEN -->
+        <section id="screen-visualization" class="screen" aria-label="Visualization">
+          <header class="screen-header">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button type="button" class="icon-btn" data-nav-back aria-label="Go back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <h1 class="screen-title">Visualization</h1>
+            </div>
+          </header>
+
+          <div id="vis-active-stage" style="margin-bottom:18px;"></div>
+
+          <div class="section-header" style="margin-top:8px;">
+            <h2 class="section-title">Guided Spaces</h2>
+          </div>
+          <div id="vis-library-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </section>
+
+        <!-- G. AFFIRMATIONS & GRATITUDE SCREEN -->
+        <section id="screen-affirmations" class="screen" aria-label="Affirmations">
+          <header class="screen-header">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button type="button" class="icon-btn" data-nav-back aria-label="Go back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <h1 class="screen-title">Affirmations</h1>
+            </div>
+          </header>
+
+          <div class="surface-card" style="margin-bottom:16px;">
+            <div style="font-size:0.82rem;font-weight:600;margin-bottom:8px;">Add a personal affirmation</div>
+            <div style="display:flex;gap:8px;">
+              <input id="new-affirmation-input" type="text" class="input-field" placeholder="Write something true and gentle…">
+              <button type="button" id="add-affirmation-btn" class="btn btn-primary btn-sm">Add</button>
+            </div>
+          </div>
+
+          <div id="affirmations-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+          <div class="section-header">
+            <h2 class="section-title">Gratitude Practice</h2>
+          </div>
+          <div class="surface-card" style="margin-bottom:12px;">
+            <div style="display:flex;gap:8px;">
+              <input id="new-gratitude-input" type="text" class="input-field" placeholder="One quiet thing I'm grateful for…">
+              <button type="button" id="add-gratitude-btn" class="btn btn-secondary btn-sm">Save</button>
+            </div>
+          </div>
+          <div id="gratitude-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </section>
+
+        <!-- H. CREATE — SCRIPT STUDIO SCREEN -->
+        <section id="screen-create" class="screen" aria-label="Script Studio">
+          <header class="screen-header">
+            <div>
+              <span class="eyebrow">Signature Feature</span>
+              <h1 id="create-screen-title" class="screen-title">Script Studio</h1>
+            </div>
+            <button type="button" id="studio-import-btn" class="btn btn-secondary btn-sm">Import</button>
+          </header>
+
+          <div class="surface-card" style="margin-bottom:14px;">
+            <label for="studio-title-input" style="font-size:0.76rem;color:var(--text-secondary);display:block;margin-bottom:6px;">Session Title</label>
+            <input id="studio-title-input" type="text" class="input-field" value="Midnight Rain Sanctuary" style="margin-bottom:12px;">
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <label for="studio-script-input" style="font-size:0.76rem;color:var(--text-secondary);">Meditation Script &amp; Cues</label>
+              <span class="badge badge-sim">Simulated Narration</span>
+            </div>
+            <textarea id="studio-script-input" class="textarea-field" rows="7" style="font-family:var(--font-mono);font-size:0.78rem;line-height:1.5;"></textarea>
+
+            <!-- Quick Cue Insert Chips -->
+            <div class="chip-row" style="margin-top:10px;">
+              <button type="button" class="chip" data-insert-tag="[PAUSE: 10s]">+ [PAUSE: 10s]</button>
+              <button type="button" class="chip" data-insert-tag="[BREATHE: 4s]">+ [BREATHE: 4s]</button>
+              <button type="button" class="chip" data-insert-tag="[WAIT: 30s]">+ [WAIT: 30s]</button>
+              <button type="button" class="chip" data-insert-tag="[REPEAT: 3]">+ [REPEAT: 3]</button>
+              <button type="button" class="chip" data-insert-tag="[SOUND: rain]">+ [SOUND: rain]</button>
+              <button type="button" class="chip" data-insert-tag="[SPEED: slow]">+ [SPEED: slow]</button>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+              <button type="button" id="studio-generate-timeline" class="btn btn-primary btn-sm">Build Timeline</button>
+              <button type="button" id="studio-preview-btn" class="btn btn-secondary btn-sm">Preview</button>
+              <button type="button" id="studio-save-btn" class="btn btn-ghost btn-sm">Save Session</button>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h2 class="section-title">Editable Playback Timeline</h2>
+            <span class="subtle" style="font-size:0.75rem;">Tap Edit on any segment</span>
+          </div>
+
+          <div id="studio-timeline-container">
+            <div class="skeleton-wrap" hidden>
+              <div class="skeleton-block" style="margin-bottom:8px;min-height:54px;"></div>
+              <div class="skeleton-block" style="min-height:54px;"></div>
+            </div>
+            <div class="loaded-wrap">
+              <div id="studio-timeline-list" class="timeline-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- I. VOICE LIBRARY SCREEN -->
+        <section id="screen-voices" class="screen" aria-label="Voice Library">
+          <header class="screen-header">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button type="button" class="icon-btn" data-nav-back aria-label="Go back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <h1 class="screen-title">Voice Library</h1>
+            </div>
+            <span class="badge badge-sim">Simulated UI</span>
+          </header>
+
+          <p class="muted" style="font-size:0.82rem;margin-bottom:14px;">
+            Supports Android System TTS, downloadable offline voice packs, and free natural AI voices where available. Language &amp; style support varies by provider.
+          </p>
+
+          <div class="chip-row" style="margin-bottom:14px;">
+            <button type="button" class="chip is-active" data-voice-filter="all">All Languages</button>
+            <button type="button" class="chip" data-voice-filter="english">English</button>
+            <button type="button" class="chip" data-voice-filter="hindi">Hindi (हिन्दी)</button>
+          </div>
+
+          <div id="voice-library-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </section>
+
+        <!-- J. SAVED SCREEN -->
+        <section id="screen-saved" class="screen" aria-label="Saved">
+          <header class="screen-header">
+            <h1 id="saved-screen-title" class="screen-title">Saved</h1>
+          </header>
+
+          <div class="chip-row" style="margin-bottom:16px;">
+            <button type="button" class="chip is-active" data-saved-tab="meditations">Meditations</button>
+            <button type="button" class="chip" data-saved-tab="affirmations">Affirmations</button>
+            <button type="button" class="chip" data-saved-tab="custom">Custom Sessions</button>
+            <button type="button" class="chip" data-saved-tab="scripts">Imported Scripts</button>
+            <button type="button" class="chip" data-saved-tab="downloads">Downloaded</button>
+          </div>
+
+          <div id="saved-content-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </section>
+
+        <!-- K. PROFILE & SETTINGS SCREEN -->
+        <section id="screen-profile" class="screen" aria-label="Profile and Settings">
+          <header class="screen-header">
+            <h1 id="profile-screen-title" class="screen-title">Profile &amp; Settings</h1>
+          </header>
+
+          <div class="surface-card" style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+            <img src="assets/logo/lunara-icon.svg" alt="" width="48" height="48">
+            <div>
+              <div style="font-weight:600;font-size:1rem;">Ananya</div>
+              <div class="muted" style="font-size:0.78rem;">Personal Sanctuary · Local Profile</div>
+            </div>
+          </div>
+
+          <div id="profile-stats-row" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px;"></div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button type="button" id="setting-lang-btn" class="surface-card" style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;">
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;">Language</div>
+                <div id="profile-active-lang" class="muted" style="font-size:0.78rem;">English</div>
+              </div>
+              <span class="badge">Switch EN / HI</span>
+            </button>
+
+            <button type="button" class="surface-card" data-go-screen="voices" data-parent-tab="profile" style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;">
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;">Voice Library &amp; Narration</div>
+                <div id="profile-active-voice" class="muted" style="font-size:0.78rem;">Aanya (English)</div>
+              </div>
+              <span class="muted">→</span>
+            </button>
+
+            <button type="button" id="setting-theme-btn" class="surface-card" style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;">
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;">Appearance</div>
+                <div class="muted" style="font-size:0.78rem;">Midnight Dreamscape / Soft Dusk</div>
+              </div>
+              <span class="badge">Toggle</span>
+            </button>
+
+            <div class="surface-card" style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;">Gentle Reminders</div>
+                <div class="muted" style="font-size:0.78rem;">Quiet evening check-in at 9:30 PM</div>
+              </div>
+              <button type="button" id="setting-reminders-toggle" class="toggle-switch" role="switch" aria-checked="true" aria-label="Toggle gentle reminders"></button>
+            </div>
+
+            <button type="button" id="setting-privacy-btn" class="surface-card" style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;">
+              <div>
+                <div style="font-weight:600;font-size:0.9rem;">Privacy &amp; Local Data</div>
+                <div class="muted" style="font-size:0.78rem;">Scripts and journals stay on your device</div>
+              </div>
+              <span class="muted">Info</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Mini Player -->
+      <div id="mini-player" class="mini-player" role="region" aria-label="Minimized player">
+        <img id="mini-thumb" src="assets/backgrounds/midnight-dreamscape.svg" alt="" class="mini-player-thumb">
+        <div style="flex:1;min-width:0;">
+          <div id="mini-title" style="font-size:0.84rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Midnight Lake Drift</div>
+          <div id="mini-meta" style="font-size:0.72rem;color:var(--text-secondary);">Sleep · 14:00 left</div>
+        </div>
+        <button type="button" id="mini-play-btn" class="btn btn-primary btn-sm">Pause</button>
+      </div>
+
+      <!-- Bottom Navigation Bar -->
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button type="button" class="nav-item is-active" data-nav="home" data-i18n-nav="navHome" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>
+          <span>Home</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="explore" data-i18n-nav="navExplore">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span>Explore</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="create" data-i18n-nav="navCreate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Create</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="saved" data-i18n-nav="navSaved">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+          <span>Saved</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="profile" data-i18n-nav="navProfile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+          <span>Profile</span>
+        </button>
+      </nav>
+
+      <!-- ================================================================
+           E. Immersive Full-Screen Meditation Player
+           ================================================================ -->
+      <section id="player-overlay" class="player-overlay" aria-label="Meditation Player">
+        <img id="player-bg" src="assets/backgrounds/midnight-dreamscape.svg" alt="" class="player-bg-img">
+        <div class="player-scrim"></div>
+
+        <div class="player-content">
+          <div class="player-top-bar">
+            <button type="button" id="player-minimize-btn" class="icon-btn" aria-label="Minimize player">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <span class="badge badge-sim">Simulated Audio</span>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="player-quiet-btn" class="icon-btn" aria-label="Toggle quiet interface" title="Quiet mode">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+              </button>
+              <button type="button" id="player-save-btn" class="icon-btn" aria-label="Save session">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+              </button>
+              <button type="button" id="player-close-btn" class="icon-btn" aria-label="Exit session">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div style="text-align:center;margin:auto 0;">
+            <div class="breath-orb-wrap">
+              <div class="breath-orb">
+                <img src="assets/logo/lunara-icon.svg" alt="" width="48" height="48">
+              </div>
+            </div>
+            <h2 id="player-title" class="font-display" style="font-size:1.85rem;">Midnight Lake Drift</h2>
+            <p id="player-subtitle" class="muted" style="font-size:0.84rem;max-width:300px;margin:6px auto 0;"></p>
+            <p id="player-narration-caption" style="font-size:0.86rem;color:var(--accent-primary);margin-top:18px;font-style:italic;min-height:42px;"></p>
+          </div>
+
+          <div>
+            <!-- Progress -->
+            <input id="player-seek" type="range" min="0" max="100" value="0" class="range-slider" aria-label="Playback progress">
+            <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-secondary);margin-top:6px;">
+              <span id="player-elapsed">00:00</span>
+              <span id="player-total">14:00</span>
+            </div>
+
+            <!-- Main Transport -->
+            <div style="display:flex;align-items:center;justify-content:center;gap:24px;margin:16px 0;">
+              <button type="button" id="player-rewind-btn" class="btn btn-ghost btn-sm">-15s</button>
+              <button type="button" id="player-play-btn" class="player-play-btn" aria-label="Play or pause">
+                <svg id="player-play-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"></svg>
+              </button>
+              <button type="button" id="player-forward-btn" class="btn btn-ghost btn-sm">+15s</button>
+            </div>
+
+            <!-- Voice / Ambience / Music Mixers (quietly dims during playback) -->
+            <div class="player-secondary-controls surface-card" style="padding:12px 14px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;transition:opacity 400ms;">
+              <div>
+                <div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:6px;">Voice</div>
+                <input type="range" min="0" max="100" value="80" class="range-slider" aria-label="Voice narration volume">
+              </div>
+              <div>
+                <div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:6px;">Ambience</div>
+                <input type="range" min="0" max="100" value="55" class="range-slider" aria-label="Background ambience volume">
+              </div>
+              <div>
+                <div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:6px;">Music</div>
+                <input type="range" min="0" max="100" value="35" class="range-slider" aria-label="Background music volume">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Toast -->
+      <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+      <!-- ================================================================
+           Native <dialog> Modals & Bottom Sheets
+           ================================================================ -->
+      <dialog id="exit-player-dialog" closedby="any" aria-labelledby="exit-dialog-title">
+        <h1 id="exit-dialog-title" class="font-display" style="font-size:1.45rem;margin-bottom:8px;">Leave this session?</h1>
+        <p class="muted" style="font-size:0.86rem;margin-bottom:18px;">Your quiet moment is still in progress. You can minimize it or exit gently.</p>
+        <form method="dialog" style="display:flex;gap:10px;justify-content:flex-end;">
+          <button value="stay" class="btn btn-secondary btn-sm" autofocus>Keep listening</button>
+          <button value="leave" class="btn btn-danger btn-sm">Exit session</button>
+        </form>
+      </dialog>
+
+      <dialog id="breathing-dialog" class="bottom-sheet" closedby="any" aria-labelledby="breath-dialog-title">
+        <h1 id="breath-dialog-title" class="font-display" style="font-size:1.55rem;margin-bottom:6px;">4 · 4 · 6 Calm Breath</h1>
+        <p class="muted" style="font-size:0.84rem;margin-bottom:16px;">Inhale for 4 seconds, hold gently for 4, and exhale slowly for 6.</p>
+        <div style="display:grid;place-items:center;padding:18px 0;">
+          <div class="breath-orb" style="width:116px;height:116px;animation:breath-cycle 10s ease-in-out infinite;">
+            <span style="font-size:0.8rem;color:var(--accent-primary);">Breathe</span>
+          </div>
+        </div>
+        <form method="dialog" style="margin-top:12px;">
+          <button value="close" class="btn btn-primary btn-block" autofocus>Done</button>
+        </form>
+      </dialog>
+
+      <dialog id="segment-editor-dialog" class="bottom-sheet" closedby="any" aria-labelledby="seg-edit-title">
+        <h1 id="seg-edit-title" class="font-display" style="font-size:1.45rem;margin-bottom:4px;">Edit Timeline Segment</h1>
+        <div id="seg-edit-tag" class="badge" style="margin-bottom:14px;">NARRATE</div>
+        <form id="seg-editor-form" style="display:flex;flex-direction:column;gap:12px;">
+          <div>
+            <label for="seg-edit-text" style="font-size:0.78rem;color:var(--text-secondary);display:block;margin-bottom:4px;">Narration Line</label>
+            <textarea id="seg-edit-text" class="textarea-field" rows="3"></textarea>
+          </div>
+          <div>
+            <label for="seg-edit-value" style="font-size:0.78rem;color:var(--text-secondary);display:block;margin-bottom:4px;">Duration / Cue Value</label>
+            <input id="seg-edit-value" type="text" class="input-field" placeholder="e.g. 10s, rain, slow">
+          </div>
+          <div style="display:flex;gap:10px;margin-top:4px;">
+            <button type="button" class="btn btn-secondary" style="flex:1;" onclick="document.getElementById('segment-editor-dialog').close()">Cancel</button>
+            <button type="submit" class="btn btn-primary" style="flex:1;">Apply</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog id="privacy-dialog" closedby="any" aria-labelledby="privacy-title">
+        <h1 id="privacy-title" class="font-display" style="font-size:1.45rem;margin-bottom:8px;">Privacy &amp; Local Sanctuary</h1>
+        <p class="muted" style="font-size:0.84rem;line-height:1.6;margin-bottom:16px;">
+          LUNARA is designed to keep your custom scripts, affirmations, and mood check-ins locally on your device. In this HTML prototype, state is stored only in your browser's localStorage and no external server is contacted.
+        </p>
+        <form method="dialog">
+          <button value="ok" class="btn btn-primary btn-block" autofocus>Understood</button>
+        </form>
+      </dialog>
+    </main>
+
+    <!-- Desktop Preview Inspector Sidebar (visible only on wide viewports) -->
+    <aside class="desktop-toolbar" aria-label="Prototype Inspector">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="assets/logo/lunara-icon.svg" alt="" width="28" height="28">
+        <span class="desktop-toolbar-title">LUNARA Preview</span>
+      </div>
+      <p class="muted" style="font-size:0.76rem;line-height:1.5;">
+        Mobile-first Android prototype. Use these shortcuts to inspect screens and transitions.
+      </p>
+      <div class="desktop-quick-list">
+        <button type="button" class="desktop-quick-btn" data-jump-screen="home">C. Home</button>
+        <button type="button" class="desktop-quick-btn" data-jump-screen="explore">D. Explore</button>
+        <button type="button" class="desktop-quick-btn" data-jump-screen="visualization">F. Visualization</button>
+        <button type="button" class="desktop-quick-btn" data-jump-screen="affirmations">G. Affirmations</button>
+        <button type="button" class="desktop-quick-btn" data-jump-screen="create">H. Script Studio</button>
+        <button type="button" class="desktop-quick-btn" data-jump-screen="voices">I. Voice Library</button>
+        <button type="button" class="desktop-quick-btn" data-jump-screen="saved">J. Saved</button>
+        <button type="button" class="desktop-quick-btn" data-jump-screen="profile">K. Profile &amp; Settings</button>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border-subtle);">
+      <button type="button" id="desktop-replay-intro" class="btn btn-secondary btn-sm">Replay Live Intro</button>
+      <button type="button" id="desktop-replay-onboarding" class="btn btn-secondary btn-sm">Replay Onboarding</button>
+      <button type="button" id="desktop-toggle-wide" class="btn btn-ghost btn-sm">Toggle Mobile / Wide</button>
+    </aside>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

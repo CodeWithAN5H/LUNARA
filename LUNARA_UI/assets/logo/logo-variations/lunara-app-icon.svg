@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192" fill="none">
+  <defs>
+    <linearGradient id="app-bg" x1="0" y1="0" x2="192" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111C33"/>
+      <stop offset="60%" stop-color="#080E1C"/>
+      <stop offset="100%" stop-color="#050914"/>
+    </linearGradient>
+    <radialGradient id="app-aura" cx="96" cy="88" r="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A9BDF5" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#91B8C5" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#080E1C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="app-moon" x1="50" y1="36" x2="138" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F3FA"/>
+      <stop offset="55%" stop-color="#A9BDF5"/>
+      <stop offset="100%" stop-color="#91B8C5"/>
+    </linearGradient>
+    <linearGradient id="app-horizon" x1="36" y1="132" x2="156" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#91B8C5" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#A9BDF5" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#91B8C5" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Android Adaptive Icon Squircle Safe Base -->
+  <rect width="192" height="192" rx="44" fill="url(#app-bg)"/>
+  <circle cx="96" cy="88" r="76" fill="url(#app-aura)"/>
+
+  <!-- Subtle stars -->
+  <circle cx="44" cy="48" r="1.4" fill="#A9BDF5" opacity="0.5"/>
+  <circle cx="144" cy="54" r="2" fill="#B7A8D8" opacity="0.8"/>
+  <circle cx="152" cy="98" r="1.2" fill="#F1F3FA" opacity="0.45"/>
+
+  <!-- Crescent Moon -->
+  <path
+    d="M114 38.5C85.5 41.9 63.3 66.2 63.3 95.5C63.3 117.6 75.9 136.7 94.2 146.2C68.6 144.4 48.2 123.1 48.2 96.8C48.2 69.4 70.3 47.2 97.6 47.2C103.4 47.2 109 48.2 114 50V38.5Z"
+    fill="url(#app-moon)"
+  />
+
+  <!-- Celestial Star -->
+  <path
+    d="M120 65L123.2 74.8L133 78L123.2 81.2L120 91L116.8 81.2L107 78L116.8 74.8L120 65Z"
+    fill="#F1F3FA"
+  />
+
+  <!-- Horizon Waves -->
+  <path
+    d="M38 130C56 121 76 121 96 130C116 139 136 139 154 130"
+    stroke="url(#app-horizon)"
+    stroke-width="3.8"
+    stroke-linecap="round"
+  />
+  <path
+    d="M54 142.5C71 137.5 89 137.5 107 142.5C120 146.2 131 145.8 140 143"
+    stroke="#91B8C5"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    opacity="0.55"
+  />
+</svg>

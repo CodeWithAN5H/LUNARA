@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" fill="none">
+  <defs>
+    <linearGradient id="mt-bg" x1="400" y1="0" x2="400" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090F20"/>
+      <stop offset="60%" stop-color="#152038"/>
+      <stop offset="100%" stop-color="#0C1425"/>
+    </linearGradient>
+    <radialGradient id="mt-aura" cx="540" cy="180" r="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B7A8D8" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#152038" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#mt-bg)"/>
+  <circle cx="540" cy="180" r="220" fill="url(#mt-aura)"/>
+  <path d="M0 400 L170 250 L320 355 L490 215 L660 340 L800 265 L800 600 L0 600 Z" fill="#111B30" opacity="0.85"/>
+  <path d="M0 465 L140 375 L290 445 L460 345 L620 440 L800 385 L800 600 L0 600 Z" fill="#0B1323"/>
+  <ellipse cx="400" cy="430" rx="450" ry="50" fill="#A9BDF5" opacity="0.06"/>
+</svg>

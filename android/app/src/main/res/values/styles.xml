@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lunara_bg">#080E1C</color>
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:statusBarColor">@color/lunara_bg</item>
+        <item name="android:navigationBarColor">@color/lunara_bg</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/lunara_bg</item>
+        <item name="android:statusBarColor">@color/lunara_bg</item>
+        <item name="android:navigationBarColor">@color/lunara_bg</item>
+    </style>
+</resources>

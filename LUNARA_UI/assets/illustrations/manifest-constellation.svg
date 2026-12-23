@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
+  <defs>
+    <radialGradient id="ill-man-glow" cx="160" cy="115" r="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#91B8C5" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#080E1C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="160" cy="115" r="88" fill="url(#ill-man-glow)"/>
+  <!-- Constellation & Alignment -->
+  <circle cx="120" cy="96" r="3" fill="#A9BDF5"/>
+  <circle cx="160" cy="74" r="4" fill="#F1F3FA"/>
+  <circle cx="204" cy="98" r="3" fill="#91B8C5"/>
+  <circle cx="182" cy="140" r="3" fill="#B7A8D8"/>
+  <circle cx="136" cy="138" r="2.8" fill="#A9BDF5"/>
+  <path d="M120 96 L160 74 L204 98 L182 140 L136 138 Z" stroke="#A9BDF5" stroke-opacity="0.45" stroke-width="1.4"/>
+  <circle cx="160" cy="112" r="56" stroke="#91B8C5" stroke-opacity="0.22" stroke-width="1.2"/>
+</svg>

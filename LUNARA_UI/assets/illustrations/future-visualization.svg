@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
+  <defs>
+    <radialGradient id="ill-vis-glow" cx="160" cy="108" r="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B7A8D8" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#A9BDF5" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#080E1C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="160" cy="108" r="92" fill="url(#ill-vis-glow)"/>
+  <!-- Horizon portal / future vision -->
+  <path d="M88 158 C88 106 120 70 160 70 C200 70 232 106 232 158" stroke="#A9BDF5" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M108 158 C108 118 131 90 160 90 C189 90 212 118 212 158" stroke="#B7A8D8" stroke-opacity="0.55" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M160 98 L163 108 L173 111 L163 114 L160 124 L157 114 L147 111 L157 108 Z" fill="#F1F3FA"/>
+  <path d="M72 158 Q160 144 248 158" stroke="#91B8C5" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M104 172 Q160 163 216 172" stroke="#A9BDF5" stroke-opacity="0.3" stroke-width="1.4" stroke-linecap="round"/>
+</svg>

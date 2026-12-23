@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" fill="none">
+  <defs>
+    <linearGradient id="fo-bg" x1="400" y1="0" x2="400" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#08121E"/>
+      <stop offset="55%" stop-color="#0E1E2B"/>
+      <stop offset="100%" stop-color="#060D15"/>
+    </linearGradient>
+    <radialGradient id="fo-mist" cx="400" cy="360" r="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#91B8C5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#08121E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#fo-bg)"/>
+  <circle cx="400" cy="360" r="340" fill="url(#fo-mist)"/>
+  <!-- Layered pine silhouettes -->
+  <path d="M0 600 L0 390 L60 310 L110 385 L175 280 L240 390 L310 300 L380 400 L450 290 L525 395 L600 270 L675 385 L740 315 L800 390 L800 600 Z" fill="#0B1722" opacity="0.85"/>
+  <path d="M0 600 L0 440 L90 360 L165 445 L250 350 L335 455 L420 355 L510 450 L615 340 L705 445 L800 380 L800 600 Z" fill="#071019"/>
+  <ellipse cx="400" cy="480" rx="460" ry="60" fill="#91B8C5" opacity="0.06"/>
+</svg>
